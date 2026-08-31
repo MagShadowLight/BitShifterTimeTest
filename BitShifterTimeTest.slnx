@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="BitShifterTimeTest.Android/BitShifterTimeTest.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="BitShifterTimeTest.Browser/BitShifterTimeTest.Browser.csproj" />
+  <Project Path="BitShifterTimeTest.Desktop/BitShifterTimeTest.Desktop.csproj" />
+  <Project Path="BitShifterTimeTest.iOS/BitShifterTimeTest.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="BitShifterTimeTest/BitShifterTimeTest.csproj" />
+</Solution>

@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:BitShifterTimeTest.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="BitShifterTimeTest.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+    
+    <StackPanel>
+        <TextBlock Text="Bit Shift Test"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontWeight="Bold" />
+        <Image Source="../Assets/Icon.png" Width="250" Height="250"></Image>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+            <Label Content="Elements: " />
+            <NumericUpDown Value="{Binding Elements}"/>
+        </StackPanel>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+            <Label Content="Time for multiplication: " />
+            <Label Content="{Binding Timer1}" />
+        </StackPanel>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+            <Label Content="Time for Division: " />
+            <Label Content="{Binding Timer2}" />
+        </StackPanel>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+            <Label Content="Time for bit shiftihg to left: " />
+            <Label Content="{Binding Timer3}" />
+        </StackPanel>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+            <Label Content="Time for bit shifting to right: " />
+            <Label Content="{Binding Timer4}" />
+        </StackPanel>
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding StatusText}"></TextBlock>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+            <TextBlock Text="Current Time: " />
+            <TextBlock Text="{Binding CurrentTime}" />
+        </StackPanel>
+        <Button HorizontalAlignment="Center" VerticalAlignment="Center" Content="Execute the command" Command="{Binding ExecuteTestCommand}"></Button>
+        <ScrollViewer MaxHeight="150">
+            <ItemsControl ItemsSource="{Binding ResultHistory}">
+                <ItemsControl.DataTemplates>
+                    <DataTemplate DataType="vm:BenchmarkResults">
+                        <StackPanel HorizontalAlignment="Center" Orientation="Vertical">
+                            <TextBlock Text="{Binding trial, StringFormat='Experiment No: {0} '}"></TextBlock>
+                            <TextBlock Text="{Binding date, StringFormat='Ran at {0:HH:mm:ss} '}"></TextBlock>
+                            <TextBlock Text="{Binding elements, StringFormat='Elements: {0:N0} '}"></TextBlock>
+                            <TextBlock Text="{Binding MultiplyTimer, StringFormat='Multiply: {0} '}"></TextBlock>
+                            <TextBlock Text="{Binding DivisionTimer, StringFormat='Division: {0} '}"></TextBlock>
+                            <TextBlock Text="{Binding BitShiftLeftTimer, StringFormat='Bit Shift Left: {0} '}"></TextBlock>
+                            <TextBlock Text="{Binding BitShiftRightTimer, StringFormat='Bit Shift Right: {0} '}"></TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.DataTemplates>
+            </ItemsControl>
+        </ScrollViewer>
+    </StackPanel>
+</UserControl>
